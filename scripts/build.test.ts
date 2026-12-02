@@ -187,6 +187,19 @@ describe('sharing and discovery', () => {
     expect(person.sameAs).toEqual(PROFILES)
   })
 
+  it('reads as no job search outside the CV: no "Open to … roles", no "Looking for:"', () => {
+    // The page, its meta and schema.org, the link-preview card (og.html) and llms.txt: their text, not
+    // their scripts, whose bundles may carry the CV's strings. "Open to a conversation about roles" in
+    // Let's talk is the one way the site may say it.
+    const OPEN_TO_ROLES = /open to (?!a conversation)[^.<"]*\broles\b/i
+    for (const file of ['index.html', 'og.html', 'llms.txt']) {
+      const text = read(file)
+      expect(text, file).not.toMatch(OPEN_TO_ROLES)
+      expect(text, file).not.toMatch(/looking for:/i)
+    }
+    expect(read('cv.html')).toContain('Looking for:')
+  })
+
   it('lists every section and profile in llms.txt', () => {
     const llms = read('llms.txt')
     for (const id of SECTIONS) expect(llms).toContain(`/#${id})`)

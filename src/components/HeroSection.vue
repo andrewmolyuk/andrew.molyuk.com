@@ -2,7 +2,7 @@
 import AgentLogTerminal from './AgentLogTerminal.vue'
 import { ROLES } from '../lib/career'
 import { CV, TELEGRAM } from '../lib/contact'
-import { LOCATION, LOOKING_FOR, NAME, POSITIONING, STATS } from '../lib/profile'
+import { NAME, POSITIONING, STATS } from '../lib/profile'
 import { BUNDERLOG } from '../lib/projects'
 
 /** The role that is still running, so the line under the name never needs editing when it changes. */
@@ -31,12 +31,6 @@ const [FROM, TO] = POSITIONING.split(' → ')
             height="72"
             class="border-line size-18 shrink-0 rounded-full border object-cover"
           />
-          <div
-            class="border-success/27 bg-success/8 text-success inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs"
-          >
-            <span class="bg-success size-1.5 rounded-full"></span>
-            Open to roles and consulting
-          </div>
         </div>
 
         <!-- At most 72px, not more: that keeps the name on one line wherever the Hero has two columns, so
@@ -49,7 +43,7 @@ const [FROM, TO] = POSITIONING.split(' → ')
           {{ FROM }} <span class="whitespace-nowrap">→ {{ TO }}</span>
         </div>
 
-        <p class="text-muted mb-5 max-w-[540px] text-base leading-[1.8]">
+        <p class="text-muted mb-10 max-w-[540px] text-base leading-[1.8]">
           Today at {{ CURRENT.company }}: {{ CURRENT_ROLE }}.<br />
           Building
           <a
@@ -61,12 +55,9 @@ const [FROM, TO] = POSITIONING.split(' → ')
           >: {{ BUNDERLOG.what }}.
         </p>
 
-        <!-- In the body's font and brighter than the line above: it is what a recruiter reads the Hero for. -->
-        <p class="text-body mb-10 max-w-[540px] text-base leading-[1.8]">
-          <span class="text-accent font-medium">Looking for:</span> {{ LOOKING_FOR }} · {{ LOCATION }}
-        </p>
-
-        <div class="mb-11 flex flex-wrap gap-2.5">
+        <!-- 62px under the buttons, not the usual 44: it makes the column as tall as the closed session
+             beside it, so at 1280px the session ends where the figures do. -->
+        <div class="mb-11 flex flex-wrap gap-2.5 lg:mb-[62px]">
           <a
             :href="TELEGRAM.href"
             target="_blank"

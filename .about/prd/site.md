@@ -28,11 +28,10 @@ visits, not contacts.
 - A CV, made from the same data as the page, as a page of its own (`cv.html`) and a PDF the page
   links to.
 - The page is in the built HTML itself, so a crawler that runs no JavaScript reads all of it.
-- Hero: his photo, that he is open to roles and consulting, his name, a role line, his current
-  job from the timeline as a fact, the roles he is looking for and where, Telegram as the main
-  action and the CV beside it, four figures each tied to its source (one of them from his AI work),
-  a sentence that says in plain words what bunderlog does, and beside the text a sample Claude Code
-  session showing bunderlog at work, opened on its first steps.
+- Hero: his photo, his name, a role line, his current job from the timeline as a fact, Telegram as
+  the main action and the CV beside it, four figures each tied to its source (one of them from his
+  AI work), a sentence that says in plain words what bunderlog does, and beside the text a sample
+  Claude Code session showing bunderlog at work, opened on its first steps.
 - Experience: a career timeline of roles, team sizes and results, then How I Think About Systems:
   three principles, each tied to the role it came from.
 - Technical Focus: AI Engineering at the core, the disciplines around it with their tools, listed
@@ -42,7 +41,8 @@ visits, not contacts.
   and the rest folded under "More projects". Each project's name leads to the live product, and a
   GitHub mark after it to its public repository.
 - Recommendations: three from LinkedIn, quoted word for word, and a link to the rest.
-- Let's talk: Telegram as the one main way in; the email address in full, to copy; LinkedIn,
+- Let's talk: a line that he is open to a conversation about roles and consulting, and in which
+  areas; Telegram as the one main way in; the email address in full, to copy; LinkedIn,
   GitHub, WhatsApp and the CV as the rest; the local time in Israel in the footer.
 - Sharing and discovery: title, description and image for link previews, a schema.org Person,
   `robots.txt`, `sitemap.xml` and `llms.txt`.
@@ -63,6 +63,9 @@ visits, not contacts.
 
 - The WhatsApp phone number sits in the page's HTML, scripts or styles in a form a scraper reads as
   a phone number.
+- The page, its link preview or its meta texts read as an active job search: a badge that he is
+  open to roles, or a list of the roles he is looking for. Only the CV, read when hiring is
+  already the subject, says what he is looking for.
 - A figure (requests a second, events a day, money, percentages) stands with no company it can be
   checked against.
 - The years in the field, the current role, or the length of the current role are out of date
@@ -91,9 +94,9 @@ visits, not contacts.
   content.
   → test: scripts/build.test.ts "shows the prompt in the header, on every screen, linking to the email"
   (the prompt only, not the alignment)
-- On a 1280×800 viewport, without scrolling, the page shows Andrew's photo, "Open to roles and
-  consulting", the name, the role line "System Architect / Distributed Systems → AI Engineering",
-  the current job and company, what he is looking for, and a "Message me on Telegram" button that
+- On a 1280×800 viewport, without scrolling, the page shows Andrew's photo, the name, the role line
+  "System Architect / Distributed Systems → AI Engineering", the current job and company, and a
+  "Message me on Telegram" button that
   opens Telegram in a new tab, ahead of a "CV (PDF)" button, and under them the four figures, each
   with its source, whole.
 - On a 375 px wide viewport, every section fits the width: the page doesn't scroll sideways, and no
@@ -117,8 +120,7 @@ visits, not contacts.
 - The current job under the role line is the timeline's role with no end date, put as a fact from
   its summary ("Today at CGS Tower Networks: leading AI across the company, and the architect of
   its WebUI."), so it changes when the timeline does.
-- "Looking for:" names the roles, the consulting and the location, the same words as the CV's.
-- On every screen, the sample session shows its first four steps and a button that opens the rest,
+- On every screen, the sample session shows its first three steps and a button that opens the rest,
   and opening it leaves the column beside it where it was. In the text, after the current job, one
   sentence says in plain words what bunderlog does, its name linking to bunderlog.com.
 - With two columns, the closed session runs from the top of the name to the bottom of the figures.
@@ -202,7 +204,8 @@ visits, not contacts.
 
 - The CV lists every role of the timeline, newest first, with its title, team, years and result;
   the roles before 2006 in a line; the projects shown at once on the page; the skills; education;
-  languages; and the same "Looking for" as the Hero. It is prerendered like the page.
+  languages; and "Looking for:" with the roles, the consulting and the location. It is prerendered
+  like the page.
   → test: scripts/build.test.ts "lists every role on the timeline, prerendered like the page"
 - Each project on the CV shows its address as a link, without "https://": its live site, or its
   public repository when it has none; a project with neither shows no address (instrumenta).
@@ -213,6 +216,9 @@ visits, not contacts.
 
 ### Let's talk
 
+- Above the contacts, a line says he is open to a conversation about roles and consulting, and
+  names the areas: architecture, systems that have to stay up under load, and AI. It names no
+  role title.
 - Telegram is the one contact set as a card, and the card carries an outlined "Message me" button,
   lighter than the header's filled one; under it, the email address in full with a button that
   copies it; then LinkedIn, GitHub, WhatsApp and the CV as plain links in one group, which may wrap.
@@ -235,8 +241,12 @@ visits, not contacts.
   schema.org Person whose `sameAs` lists GitHub, LinkedIn and Telegram.
   → test: scripts/build.test.ts "has a title, description, canonical URL and link-preview tags with a 1200×630 image"
   → test: scripts/build.test.ts "describes Andrew as a schema.org Person linked to his profiles"
-- The link-preview image is the Hero as a 1200×630 card, made from the same data: the photo, that
-  he is open to roles and consulting, the name, the role line, what bunderlog does and the four
+- No built file but the CV's (`cv.html` and its PDF) says he is open to roles or lists the roles
+  he is looking for ("Open to … roles", "Looking for:"): not the page, the meta description, the
+  link-preview tags and image, the schema.org Person or `llms.txt`. The timeline's own titles,
+  such as VP R&D, are past roles and don't count.
+- The link-preview image is the Hero as a 1200×630 card, made from the same data: the photo, the
+  name, the role line, what bunderlog does and the four
   figures with their sources. A card that changed since its picture was taken fails the build test
   until `mise run og` takes it again.
   → test: scripts/build.test.ts "ships a link-preview image taken of this very card; after a change, `mise run og` takes it again"

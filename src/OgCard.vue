@@ -22,15 +22,7 @@ const SITE = 'andrew.molyuk.com'
 
     <div class="relative flex h-full flex-col">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-5">
-          <img src="/andrew.jpg" alt="" width="88" height="88" class="border-line size-[88px] rounded-full border" />
-          <div
-            class="border-success/27 bg-success/8 text-success inline-flex items-center gap-2.5 rounded-full border px-4 py-1.5 font-mono text-[18px]"
-          >
-            <span class="bg-success size-2 rounded-full"></span>
-            Open to roles and consulting
-          </div>
-        </div>
+        <img src="/andrew.jpg" alt="" width="88" height="88" class="border-line size-[88px] rounded-full border" />
         <div class="text-faint font-mono text-[18px] tracking-[0.12em] uppercase">{{ SITE }}</div>
       </div>
 

@@ -28,8 +28,8 @@ function openWhatsApp() {
       <div>
         <h2 class="text-heading text-title mb-6 font-semibold tracking-[-0.03em]">Let's talk</h2>
         <p class="text-muted max-w-[440px] text-base leading-[1.75]">
-          Open to opportunities and consulting: architecture, systems that have to stay up under load, and AI, from the
-          first agents to a team that ships with them. Anything else worth building, too.
+          Open to a conversation about roles and consulting: architecture, systems that have to stay up under load, and
+          AI, from the first agents to a team that ships with them. Anything else worth building, too.
         </p>
         <p class="text-muted mt-4 max-w-[440px] text-base leading-[1.75]">Telegram is the fastest way to reach me.</p>
       </div>
